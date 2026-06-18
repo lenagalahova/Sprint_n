@@ -33,7 +33,7 @@ class MainLocators:
     )
     active_tab = (
         By.XPATH,
-        './/div[@class="modes-container"]//div[contains(@class, "mode active")]'
+        './/div[@class="modes-container"]//div[contains(@class, "mode active")]',
     )
     mode_of_route_оptimal = (
         By.XPATH,
@@ -208,23 +208,3 @@ class MainLocators:
         By.XPATH,
         '//img[@alt="close"]/parent::button[@class = "order-button"]',
     )
-    # input_user_name = (
-    #     By.XPATH,
-    #     './/div[text()="Имя пользователя"]/following-sibling::input',
-    # )
-    # input_email = (
-    #     By.XPATH,
-    #     './/div[text()="Адрес электронной почты"]/following-sibling::input',
-    # )
-    # input_password = (
-    #     By.XPATH,
-    #     './/div[text()="Пароль"]/following-sibling::input',
-    # )
-    # button_create_upper = (
-    #     By.XPATH,
-    #     './/button[@class = "style_button__1FFWl styles_button__146Sy style_button_style_dark-blue__1cpq7 style_button_disabled__3OKp4"]',
-    # )
-    # button_create_down = (
-    #     By.XPATH,
-    #     './/button[@class = "style_button__1FFWl styles_button__146Sy style_button_style_dark-blue__1cpq7"]',
-    # )

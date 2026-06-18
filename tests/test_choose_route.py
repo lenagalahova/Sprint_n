@@ -1,13 +1,12 @@
 import allure
 from data import (
-    adress_1,
-    adress_2,
+    ADRESS_1,
+    ADRESS_2,
 )
 from pages.main_page import MainPage
-# python3 -m pytest
+
 
 class TestRoute:
-
     @allure.title(
         "3. Проверяет, что при переключении на Оптимальный маршрут происходит смена активного таба и пересчет времени и стоимости маршрута"
     )
@@ -15,8 +14,8 @@ class TestRoute:
         main_page = MainPage(driver)
 
         with allure.step("Заполнить адреса"):
-            main_page.set_adress_from(adress_1)
-            main_page.set_adress_to(adress_2)
+            main_page.set_adress_from(ADRESS_1)
+            main_page.set_adress_to(ADRESS_2)
         with allure.step("Получить текст из блока о поездке"):
             price = main_page.get_text_price()
             time = main_page.get_text_time()
@@ -38,8 +37,8 @@ class TestRoute:
         main_page = MainPage(driver)
 
         with allure.step("Заполнить адреса"):
-            main_page.set_adress_from(adress_1)
-            main_page.set_adress_to(adress_2)
+            main_page.set_adress_from(ADRESS_1)
+            main_page.set_adress_to(ADRESS_2)
         with allure.step("Переключение маршрута на Оптимальный"):
             main_page.click_to_optimal()
         with allure.step("Получить текст из блока о поездке"):
@@ -63,8 +62,8 @@ class TestRoute:
         main_page = MainPage(driver)
 
         with allure.step("Заполнить адреса"):
-            main_page.set_adress_from(adress_1)
-            main_page.set_adress_to(adress_2)
+            main_page.set_adress_from(ADRESS_1)
+            main_page.set_adress_to(ADRESS_2)
         with allure.step("Переключение маршрута на Свой"):
             main_page.click_to_my()
             my_tab_text = main_page.get_active_tab_text()
@@ -78,8 +77,8 @@ class TestRoute:
         main_page = MainPage(driver)
 
         with allure.step("Заполнить адреса"):
-            main_page.set_adress_from(adress_1)
-            main_page.set_adress_to(adress_2)
+            main_page.set_adress_from(ADRESS_1)
+            main_page.set_adress_to(ADRESS_2)
         with allure.step("Переключение маршрута на Быстрый"):
             main_page.click_to_fast()
             assert main_page.get_button_call_taxi_displayed()
@@ -91,8 +90,8 @@ class TestRoute:
         main_page = MainPage(driver)
 
         with allure.step("Заполнить адреса"):
-            main_page.set_adress_from(adress_1)
-            main_page.set_adress_to(adress_2)
+            main_page.set_adress_from(ADRESS_1)
+            main_page.set_adress_to(ADRESS_2)
         with allure.step("Переключение маршрута на Свой"):
             main_page.click_to_my()
         with allure.step("Переключение на Драйв"):

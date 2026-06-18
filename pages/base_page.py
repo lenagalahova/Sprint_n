@@ -56,8 +56,8 @@ class BasePage:
             ).is_enabled()
         except:
             return False
-        
+
     @allure.step("Наведение на элемент")
     def move_to_element(self, locator):
         action = ActionChains(self.driver)
-        action.move_to_element(locator).perform() 
+        action.move_to_element(locator).perform()

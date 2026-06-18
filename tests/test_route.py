@@ -1,10 +1,10 @@
 import allure
 from data import (
-    adress_1,
-    adress_2,
+    ADRESS_1,
+    ADRESS_2,
 )
 from pages.main_page import MainPage
-# python3 -m pytest
+
 
 class TestRoute:
     @allure.title(
@@ -14,8 +14,8 @@ class TestRoute:
         main_page = MainPage(driver)
 
         with allure.step("Заполнить адреса"):
-            main_page.set_adress_from(adress_1)
-            main_page.set_adress_to(adress_2)
+            main_page.set_adress_from(ADRESS_1)
+            main_page.set_adress_to(ADRESS_2)
         with allure.step("Подождать появления маршрута"):
             main_page.wait_points_from_on_map()
             main_page.wait_points_to_on_map()
@@ -29,8 +29,8 @@ class TestRoute:
         main_page = MainPage(driver)
 
         with allure.step("Заполнить адреса"):
-            main_page.set_adress_from(adress_1)
-            main_page.set_adress_to(adress_2)
+            main_page.set_adress_from(ADRESS_1)
+            main_page.set_adress_to(ADRESS_2)
         with allure.step("Подождать появления блока выбора маршрута"):
             main_page.wait_place_choose_route()
             assert main_page.get_place_choose_route_displayed()
@@ -42,8 +42,8 @@ class TestRoute:
         main_page = MainPage(driver)
 
         with allure.step("Заполнить одинаково адреса"):
-            main_page.set_adress_from(adress_1)
-            main_page.set_adress_to(adress_1)
+            main_page.set_adress_from(ADRESS_1)
+            main_page.set_adress_to(ADRESS_1)
             free_auto = main_page.get_text_free_auto()
             time_0 = main_page.get_text_time_0()
             assert free_auto == "Авто Бесплатно"

@@ -1,7 +1,7 @@
 import allure
 from data import (
-    adress_1,
-    adress_2,
+    ADRESS_1,
+    ADRESS_2,
 )
 from pages.main_page import MainPage
 
@@ -14,8 +14,8 @@ class TestRoute:
         main_page = MainPage(driver)
 
         with allure.step("Заполнить адреса"):
-            main_page.set_adress_from(adress_1)
-            main_page.set_adress_to(adress_2)
+            main_page.set_adress_from(ADRESS_1)
+            main_page.set_adress_to(ADRESS_2)
         with allure.step("Переключение маршрута на Быстрый"):
             main_page.click_to_fast()
         with allure.step("Нажать кнопку Вызвать такси"):
@@ -39,8 +39,8 @@ class TestRoute:
         main_page = MainPage(driver)
 
         with allure.step("Заполнить адреса"):
-            main_page.set_adress_from(adress_1)
-            main_page.set_adress_to(adress_2)
+            main_page.set_adress_from(ADRESS_1)
+            main_page.set_adress_to(ADRESS_2)
         with allure.step("Переключение маршрута на Быстрый"):
             main_page.click_to_fast()
         with allure.step("Нажать кнопку Вызвать такси"):
@@ -56,8 +56,8 @@ class TestRoute:
         main_page = MainPage(driver)
 
         with allure.step("Заполнить адреса"):
-            main_page.set_adress_from(adress_1)
-            main_page.set_adress_to(adress_2)
+            main_page.set_adress_from(ADRESS_1)
+            main_page.set_adress_to(ADRESS_2)
         with allure.step("Переключение маршрута на Быстрый"):
             main_page.click_to_fast()
         with allure.step("Нажать кнопку Вызвать такси"):
@@ -74,8 +74,8 @@ class TestRoute:
         main_page = MainPage(driver)
 
         with allure.step("Заполнить адреса"):
-            main_page.set_adress_from(adress_1)
-            main_page.set_adress_to(adress_2)
+            main_page.set_adress_from(ADRESS_1)
+            main_page.set_adress_to(ADRESS_2)
         with allure.step("Переключение маршрута на Быстрый"):
             main_page.click_to_fast()
         with allure.step("Нажать кнопку Вызвать такси"):

@@ -8,10 +8,6 @@ class MainPage(BasePage):
         super().__init__(driver)
         self.locators = MainLocators
 
-    @allure.step("Подождать появление страницы")
-    def wait_visible_title(self):
-        self.wait_visible(self.locators.title_signup)
-
     @allure.step("Ввести адрес От куда")
     def set_adress_from(self, adress_1):
         self.send_keys(self.locators.input_from, adress_1)
@@ -137,7 +133,6 @@ class MainPage(BasePage):
         i_button = self.find_element(self.locators.i_button_tarif_card)
         self.move_to_element(i_button)
 
-
     @allure.step("Проверить видимость блока инфы о тарифе")
     def get_info_tarif_card_displayed(self):
         try:
@@ -233,7 +228,6 @@ class MainPage(BasePage):
             if not self.is_enable(locator):
                 return False
         return True
-    
 
     @allure.step("Скролл к тоглу")
     def scroll_to_switcher(self):
@@ -253,7 +247,7 @@ class MainPage(BasePage):
             return self.find_element(self.locators.waiting_window).is_displayed()
         except:
             return False
-        
+
     @allure.step("Подождать окончания таймера")
     def waiting_timer(self):
         self.wait_visible(self.locators.order_number)
@@ -264,24 +258,23 @@ class MainPage(BasePage):
             return self.find_element(self.locators.order_number).is_displayed()
         except:
             return False
-        
-    
+
     @allure.step("Получить цену активного тарифа")
     def get_price_from_tarif(self):
         price_text = self.get_text(self.locators.tarif_card_price)
-        price_number = ''.join(filter(str.isdigit, price_text))
+        price_number = "".join(filter(str.isdigit, price_text))
         return int(price_number)
 
     @allure.step("Получить цену из деталей в окне заказа")
     def get_price_from_window(self):
         price_text = self.get_text(self.locators.info_text_price)
-        price_number = ''.join(filter(str.isdigit, price_text))
+        price_number = "".join(filter(str.isdigit, price_text))
         return int(price_number)
 
     @allure.step("Нажать на кнопку Детали")
     def click_to_ditails(self):
         self.click(self.locators.button_ditails)
-        
+
     @allure.step("Нажать на кнопку Отмена")
     def click_to_calcel(self):
         self.click(self.locators.button_cancel)
